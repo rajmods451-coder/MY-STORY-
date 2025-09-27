@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mari Kahani: Mare Dil Ki Dastaan</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            color: #3e2723;
+            margin: 0;
+            padding: 0;
+            background-color: #fce4ec;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            overflow: hidden;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .page-container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1s ease-in-out;
+        }
+
+        #cover-page.active, #page-2.active, #page-3.active, #final-page.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* --- Page Styles --- */
+        .content {
+            background-color: #ffffff;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 800px;
+            text-align: left;
+            line-height: 1.8;
+            position: relative;
+        }
+        .cover-content {
+            text-align: center;
+        }
+        .main-photo {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #d81b60;
+            margin-bottom: 20px;
+        }
+        .title {
+            font-size: 3em;
+            color: #880e4f;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            font-size: 1.5em;
+            color: #b71c1c;
+            margin-bottom: 30px;
+        }
+        .next-button {
+            padding: 12px 25px;
+            font-size: 1.2em;
+            background-color: #d81b60;
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .next-button:hover {
+            background-color: #b71c1c;
+        }
+        .story-text h2 {
+            font-size: 2.5em;
+            color: #880e4f;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .story-text p {
+            font-size: 1.3em;
+            margin-bottom: 20px;
+        }
+        .shayari {
+            font-style: italic;
+            border-left: 3px solid #d81b60;
+            padding-left: 15px;
+            margin: 25px 0;
+            font-size: 1.4em;
+        }
+        .quote {
+            text-align: center;
+            font-size: 1.2em;
+            color: #b71c1c;
+            margin-top: 30px;
+        }
+        .names-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 5em;
+            font-weight: bold;
+            color: #d81b60;
+            letter-spacing: 5px;
+            margin-top: 20px;
+        }
+        .names-logo span {
+            color: #b71c1c;
+        }
+        .names-logo-small {
+            font-size: 1.5em;
+            color: #b71c1c;
+            margin-top: 10px;
+        }
+        .final-shayari {
+            font-size: 1.6em;
+            font-style: italic;
+            color: #880e4f;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cover-page" class="page-container active">
+        <div class="content cover-content">
+            <img src="https://firebasestorage.googleapis.com/v0/b/i-to-u.appspot.com/o/publicimage%2F1000113472.jpg?alt=media&token=c09358ce-9034-434f-8ee2-f2b731d3b8cd" alt="Logo" class="main-photo">
+            <h1 class="title">Mari Kahani</h1>
+            <p class="subtitle">Mare Dil Ki Dastaan</p>
+            <button onclick="showNextPage('page-2')" class="next-button">Kitaab Kholo</button>
+        </div>
+    </div>
+
+    <div id="page-2" class="page-container">
+        <div class="content story-text">
+            <h2>Pehla Panna: Jab Hum Mile</h2>
+            <p>Us din ka socha bhi na tha ki meri zindagi itni khubsurat ho jayegi. Jab pehli baar tumse mila, dil ne jaise ek anjaan sukoon mehsoos kiya. Tumhari saadgi mein woh khoobsurti thi jo lafzon mein bayan nahi ho sakti. Meri aankhon ne tumhein dekha, aur mere dil ne tumhein apna bana liya.</p>
+            <div class="shayari">
+                "Jabse mila hu tumse,<br>
+                Har cheez haseen lagne lagi hai.<br>
+                Yeh duniya tumhari aankhon se,<br>
+                Aur bhi pyari lagne lagi hai."
+            </div>
+            <button onclick="showNextPage('page-3')" class="next-button" style="margin-top: 20px;">Aage Badho</button>
+        </div>
+    </div>
+
+    <div id="page-3" class="page-container">
+        <div class="content story-text">
+            <h2>Dusra Panna: Har Lamha Tumhare Saath</h2>
+            <p>Humari zindagi ka har pal ek anmol khazana hai. Tumhari hasi, tumhare gusse, tumhari choti-choti baatein, har cheez mere dil ke qareeb hai. Tumne mujhe na sirf pyar karna sikhaya, balki zindagi ko jeene ka saleeqa bhi sikhaya. Tum hi meri taqat ho aur tum hi meri kamzori. </p>
+            <div class="shayari">
+                "Tumhein pa kar meri duniya badal gayi,<br>
+                Meri har khushi tumse mil gayi.<br>
+                Tumse hi hai mera wajood,<br>
+                Tumhare bina zindagi adhoori lagti hai."
+            </div>
+            <button onclick="showNextPage('final-page')" class="next-button" style="margin-top: 20px;">Aakhri Panna</button>
+        </div>
+    </div>
+
+    <div id="final-page" class="page-container">
+        <div class="content cover-content">
+            <h2 class="title">Aakhri panna: Sirf Tum</h2>
+            <p class="subtitle" style="font-size: 1.3em;">Meri kahani ka har lafz tumse shuru hota hai aur tum par hi khatam hota hai.</p>
+            <div class="names-logo">
+                J<span>eet</span> & N<span>isha</span>
+            </div>
+            <div class="final-shayari">
+                "Tumhe dil se chaha hai, ab na chhodenge,<br>
+                Tumhein hi apna maana hai, ab na todnge.<br>
+                Tumhare saath hi hai meri manzil,<br>
+                Tumhare bina humari saansein ruk jayengi."
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showNextPage(nextPageId) {
+            const pages = document.querySelectorAll('.page-container');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(nextPageId).classList.add('active');
+        }
+    </script>
+</body>
+</html>
